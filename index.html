@@ -909,7 +909,8 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    $("again").addEventListener("click", () => {
+    // Optional "submit another" button: only wired up if it exists on the page
+    if ($("again")) $("again").addEventListener("click", () => {
       form.reset();
       rules.forEach(clearRule);
       photos.forEach((p) => URL.revokeObjectURL(p.url));
