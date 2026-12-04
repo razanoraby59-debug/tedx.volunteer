@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -317,47 +316,33 @@
     body.done main { grid-template-columns: 1fr; padding-top: clamp(1.2rem, 4vw, 3rem); }
 
     .thanks-card {
-      width: 100%; max-width: 420px; margin: 0 auto;
-      background: var(--paper); color: var(--ink); border-radius: 28px; overflow: hidden;
-      box-shadow: 0 48px 100px rgba(0, 0, 0, .62), 0 18px 54px rgba(235, 0, 40, .22), 0 0 0 1px rgba(255, 255, 255, .08);
+      position: relative; width: 100%; max-width: 520px; margin: clamp(1rem, 6vh, 4rem) auto 0;
+      padding: clamp(2rem, 6vw, 3rem) clamp(1.4rem, 5vw, 2.6rem); text-align: center;
+      background: var(--paper); color: var(--ink); border-radius: 24px; overflow: hidden;
+      box-shadow: 0 40px 90px rgba(0, 0, 0, .55), 0 18px 54px rgba(235, 0, 40, .18), 0 0 0 1px rgba(255, 255, 255, .06);
     }
-    .thanks-media {
-      position: relative; width: 100%; aspect-ratio: 4 / 5; max-height: 60vh; max-height: 60svh;
-      overflow: hidden; isolation: isolate;
-      background: linear-gradient(155deg, #EB0028 0%, #c80022 60%, #9c001b 100%);
+    .thanks-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 6px; background: var(--red); }
+    .thanks-check {
+      display: grid; place-items: center; width: 68px; height: 68px; margin: 0 auto 1.3rem;
+      border-radius: 50%; background: var(--red); color: #fff;
+      box-shadow: 0 0 0 8px rgba(235, 0, 40, .12), 0 12px 28px rgba(235, 0, 40, .35);
     }
-    .thanks-media::before {
-      content: "x"; position: absolute; right: -2rem; bottom: -4.5rem; z-index: 0;
-      font-family: var(--display); font-size: 16rem; line-height: 1; color: rgba(0, 0, 0, .14);
-    }
-    .thanks-media img {
-      position: absolute; inset: 0; z-index: 1;
-      width: 100%; height: 100%; object-fit: cover; display: block;
-    }
-    .thanks-media .wordmark {
-      position: absolute; left: 1.2rem; top: 1.1rem; z-index: 2;
-      font-size: 1.15rem; color: #fff; text-shadow: 0 1px 12px rgba(0, 0, 0, .45);
-    }
-    .thanks-body { padding: 1.5rem 1.45rem 1.6rem; }
+    .thanks-check svg { width: 32px; height: 32px; }
     .thanks-eyebrow {
       display: inline-flex; align-items: center; gap: .45rem; padding: .3rem .7rem;
       border-radius: 999px; background: rgba(235, 0, 40, .075); border: 1px solid rgba(235, 0, 40, .18);
       font-size: .62rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--red);
     }
-    .thanks-body h2 {
-      margin-top: .7rem; font-family: var(--display);
-      font-size: clamp(1.6rem, 7vw, 2.1rem); line-height: 1.04; letter-spacing: -.045em; overflow-wrap: anywhere;
+    .thanks-card h2 {
+      margin-top: .8rem; font-family: var(--display);
+      font-size: clamp(1.7rem, 7vw, 2.3rem); line-height: 1.04; letter-spacing: -.045em; overflow-wrap: anywhere;
     }
-    .thanks-body > p { margin-top: .7rem; color: #4e4e55; font-size: .95rem; }
-    .thanks-info {
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem;
-      margin-top: 1.2rem; padding-top: 1.2rem; border-top: 1px solid #e2ddd4;
+    .thanks-card > p { margin: .8rem auto 0; max-width: 400px; color: #4e4e55; font-size: 1rem; }
+    .thanks-sign {
+      margin-top: 1.6rem; padding-top: 1.3rem; border-top: 1px solid #e2ddd4;
+      font-size: .9rem; color: #77777e;
     }
-    .thanks-info div { padding: .6rem .7rem; border-radius: 12px; background: #efeae3; border: 1px solid #e3ded5; min-width: 0; }
-    .thanks-info .wide { grid-column: 1 / -1; }
-    .thanks-info dt { font-size: .58rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #77777e; }
-    .thanks-info dd { font-weight: 800; font-size: .92rem; line-height: 1.3; }
-    .thanks-body .btn { width: 100%; margin-top: 1.2rem; }
+    .thanks-sign .wordmark { display: block; margin-top: .35rem; font-size: 1.2rem; color: var(--ink); }
     .again {
       display: block; margin: 1rem auto 0; padding: .4rem; border: 0; background: none;
       color: #a9a9b0; font-size: .82rem; font-weight: 700; text-decoration: underline;
@@ -402,7 +387,6 @@
       .role > span { padding: .85rem; }
       .role small { font-size: .74rem; }
       .branch { padding: 1rem .85rem .1rem; }
-      .thanks-card { border-radius: 22px; }
       .foot-inner { flex-direction: column; align-items: flex-start; }
       .socials { width: 100%; flex-wrap: nowrap; gap: .4rem; }
       .socials li { flex: 1 1 0; min-width: 0; }
@@ -411,7 +395,7 @@
       .legal { flex-direction: column; gap: .4rem; }
     }
     @media (max-width: 360px) {
-      .thanks-info, .choices { grid-template-columns: 1fr; }
+      .choices { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -624,25 +608,15 @@
     <!-- Thank-you card (shown after submit) -->
     <section class="thanks" id="thanks" tabindex="-1" aria-live="polite">
       <article class="thanks-card">
-        <div class="thanks-media">
-          <!-- Put your photo next to this file and name it thanks.jpg (portrait works best) -->
-          <img src="thanks.jpg" alt="" onerror="this.remove()">
-          <span class="wordmark"><span>TEDx</span>AASTMT</span>
+        <div class="thanks-check" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
         </div>
-
-        <div class="thanks-body">
-          <span class="thanks-eyebrow" id="thanks-eyebrow">Application received</span>
-          <h2 id="thanks-title">Thank you!</h2>
-          <p id="thanks-text">We'll review your application and reach out on WhatsApp with next steps.</p>
-
-          <dl class="thanks-info">
-            <div class="wide"><dt>Date</dt><dd>Tuesday, 15 December 2026</dd></div>
-            <div><dt>Time</dt><dd>9:00 AM – 4:00 PM</dd></div>
-            <div><dt>Applied as</dt><dd id="thanks-role">Volunteer</dd></div>
-            <div class="wide"><dt>Location</dt><dd>VIP Restaurant, AASTMT AbuQir</dd></div>
-          </dl>
-
-          <a class="btn" href="https://www.instagram.com/tedxaastmt/" target="_blank" rel="noopener noreferrer">Follow us on Instagram</a>
+        <span class="thanks-eyebrow" id="thanks-eyebrow">Application received</span>
+        <h2 id="thanks-title">Thank you!</h2>
+        <p id="thanks-text">We've received your application. Our team will review it and get back to you on WhatsApp soon.</p>
+        <div class="thanks-sign">
+          See you at the crossroads,
+          <span class="wordmark"><span class="red">TEDx</span>AASTMT</span>
         </div>
       </article>
 
@@ -921,15 +895,14 @@
     /* ============ THANK-YOU VIEW ============ */
     function showThanks(name, roleValue, alreadyApplied) {
       const first = String(name || "").trim().split(/\s+/)[0] || "";
-      $("thanks-role").textContent = roleValue === "photographer" ? "Photographer" : "Organizer";
       if (alreadyApplied) {
         $("thanks-eyebrow").textContent = "Already applied";
         $("thanks-title").textContent = first ? "Welcome back, " + first + "!" : "Welcome back!";
-        $("thanks-text").textContent = "We already have an application with your registration number, so there's nothing else to do. We'll reach out on WhatsApp.";
+        $("thanks-text").textContent = "We already have an application with your registration number, so there's nothing else to do. We'll get back to you on WhatsApp soon.";
       } else {
         $("thanks-eyebrow").textContent = "Application received";
         $("thanks-title").textContent = first ? "Thank you, " + first + "!" : "Thank you!";
-        $("thanks-text").textContent = "We'll review your application and reach out on WhatsApp with next steps.";
+        $("thanks-text").textContent = "We've received your application. Our team will review it and get back to you on WhatsApp soon.";
       }
       document.body.classList.add("done");
       $("thanks").focus({ preventScroll: true });
