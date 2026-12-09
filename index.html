@@ -459,7 +459,7 @@
         </div>
 
         <div class="field">
-          <label class="lbl" for="regno">Registration number</label>
+          <label class="lbl" for="regno">Registration number <em>(write 0 if you're not an AASTMT student)</em></label>
           <input id="regno" type="text" inputmode="numeric" autocomplete="off" maxlength="9" required aria-describedby="regno-err">
           <p class="error" id="regno-err"></p>
         </div>
@@ -662,7 +662,8 @@
           if (/\d/.test(v)) return "No numbers are allowed in the name.";
           return "";
       } },
-      { target: "regno", check: () => /^\d{9}$/.test(text("regno")) ? "" : "Registration number must be exactly 9 digits." },
+      // 9-digit registration number, or a single 0 for non-AASTMT students
+      { target: "regno", check: () => /^(\d{9}|0)$/.test(text("regno")) ? "" : "Enter your 9-digit registration number, or 0 if you're not an AASTMT student." },
       { target: "phone", check: () => normalizePhone(text("phone")) ? "" : "Please enter a valid WhatsApp number, e.g. 01012345678." },
       { target: "available-set", err: "available-err", focus: () => form.querySelector('input[name="available"]'), check() {
           const v = picked("available");
@@ -770,7 +771,7 @@
       const payload = {
         action: "apply",
         name: text("name"),
-        registration_number: text("regno"),
+        registration_number: text("regno"),   // "0" = not an AASTMT student
         phone: normalizePhone(text("phone")),
         available: picked("available"),
         role: r,
