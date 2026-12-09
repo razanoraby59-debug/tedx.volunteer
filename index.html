@@ -203,16 +203,15 @@
     .lbl em { font-style: normal; text-transform: none; letter-spacing: 0; font-weight: 600; color: #77777e; }
     .q { display: block; font-size: .95rem; font-weight: 700; color: #222; margin-bottom: .5rem; line-height: 1.4; }
 
-    input[type="text"], input[type="tel"], input[type="url"], textarea {
+    input[type="text"], input[type="tel"] {
       width: 100%; font: inherit; font-size: 1rem; padding: .9rem 1rem; border-radius: 12px;
       border: 2px solid var(--field); background: #fff; color: var(--ink);
       transition: border-color .15s, box-shadow .15s;
     }
-    textarea { min-height: 104px; resize: vertical; line-height: 1.45; }
-    input:hover, textarea:hover { border-color: #bdb8b0; }
-    input:focus, textarea:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 4px rgba(235, 0, 40, .16); }
-    [aria-invalid="true"]:is(input, textarea) { border-color: var(--red-deep); background: #fff6f5; }
-    input:disabled, textarea:disabled { opacity: .6; cursor: not-allowed; }
+    input:hover { border-color: #bdb8b0; }
+    input:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 4px rgba(235, 0, 40, .16); }
+    input[aria-invalid="true"] { border-color: var(--red-deep); background: #fff6f5; }
+    input:disabled { opacity: .6; cursor: not-allowed; }
 
     .hint { font-size: .78rem; color: #6c6c73; margin-top: .3rem; }
     .error { font-size: .82rem; font-weight: 700; color: var(--red-deep); min-height: 1.15em; margin-top: .25rem; }
@@ -260,35 +259,7 @@
       background: #efeae3; border: 1px solid #e3ded5;
       animation: rise .25s ease;
     }
-    .branch textarea, .branch input { border-color: #d6d0c7; }
     @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-
-    /* uploads */
-    .drop {
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .35rem;
-      padding: 1.4rem 1rem; border-radius: 14px; border: 2px dashed #c9c2b8; background: #fff;
-      text-align: center; cursor: pointer; transition: border-color .15s, background .15s;
-    }
-    .drop:hover, .drop.over { border-color: var(--red); background: #fff7f8; }
-    .drop svg { width: 30px; height: 30px; color: var(--red); }
-    .drop b { font-size: .95rem; }
-    .drop span { font-size: .8rem; color: #6c6c73; }
-    .drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
-    .drop:focus-within { border-color: var(--red); box-shadow: 0 0 0 4px rgba(235, 0, 40, .16); }
-    .drop[aria-invalid="true"] { border-color: var(--red-deep); background: #fff6f5; }
-
-    .thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: .5rem; margin-top: .7rem; }
-    .thumb {
-      position: relative; aspect-ratio: 1; border-radius: 10px; overflow: hidden;
-      background: #d9d3ca; display: grid; place-items: center;
-    }
-    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .thumb .fname { font-size: .65rem; font-weight: 700; padding: .3rem; text-align: center; word-break: break-all; color: #444; }
-    .thumb button {
-      position: absolute; top: 4px; right: 4px; width: 24px; height: 24px; border-radius: 50%;
-      border: 0; background: rgba(0, 0, 0, .7); color: #fff; font-size: .9rem; line-height: 1; cursor: pointer;
-    }
-    .thumb button:hover { background: var(--red); }
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
@@ -495,14 +466,8 @@
 
         <div class="field">
           <label class="lbl" for="phone">Your number <em>(WhatsApp)</em></label>
-          <input id="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required aria-describedby="phone-err" placeholder="">
+          <input id="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required aria-describedby="phone-err">
           <p class="error" id="phone-err"></p>
-        </div>
-
-        <div class="field">
-          <label class="lbl" for="tedx">What do you know about TEDx?</label>
-          <textarea id="tedx" maxlength="1500" required aria-describedby="tedx-err"></textarea>
-          <p class="error" id="tedx-err"></p>
         </div>
 
         <!-- 2. Availability -->
@@ -549,70 +514,16 @@
             <p class="error" id="role-err"></p>
           </fieldset>
 
-          <!-- Organizer questions -->
+          <!-- Organizer question -->
           <fieldset class="branch" id="organizer" hidden disabled>
-            <div class="field">
-              <label class="lbl" for="org-knowledge">What do you know about event organizing? <em>(Your role)</em></label>
-              <textarea id="org-knowledge" maxlength="1500" aria-describedby="org-knowledge-err"></textarea>
-              <p class="error" id="org-knowledge-err"></p>
-            </div>
-
-            <div class="field">
-              <label class="lbl" for="org-experience">Any previous experience? <em>If yes, mention them.</em></label>
-              <textarea id="org-experience" maxlength="1500" aria-describedby="org-experience-err" placeholder="Write “None” if this is your first time"></textarea>
+            <fieldset class="field" id="org-experience-set" aria-describedby="org-experience-err">
+              <legend class="q">Do you have any previous experience in event organizing?</legend>
+              <div class="choices">
+                <label class="choice"><input type="radio" name="org-experience" value="yes"><span>Yes</span></label>
+                <label class="choice"><input type="radio" name="org-experience" value="no"><span>No</span></label>
+              </div>
               <p class="error" id="org-experience-err"></p>
-            </div>
-
-            <fieldset class="field" id="org-physical-set" aria-describedby="org-physical-err">
-              <legend class="q">Event day involves a lot of movement, standing for long periods, and assisting attendees. Are you physically prepared for this?</legend>
-              <div class="choices">
-                <label class="choice"><input type="radio" name="org-physical" value="yes"><span>Yes</span></label>
-                <label class="choice"><input type="radio" name="org-physical" value="no"><span>No</span></label>
-              </div>
-              <p class="error" id="org-physical-err"></p>
             </fieldset>
-
-            <fieldset class="field" id="org-flexible-set" aria-describedby="org-flexible-err">
-              <legend class="q">If your role changes or we need you for a different task on the event day, will you accept it positively?</legend>
-              <div class="choices">
-                <label class="choice"><input type="radio" name="org-flexible" value="yes"><span>Yes</span></label>
-                <label class="choice"><input type="radio" name="org-flexible" value="no"><span>No</span></label>
-              </div>
-              <p class="error" id="org-flexible-err"></p>
-            </fieldset>
-          </fieldset>
-
-          <!-- Photographer questions -->
-          <fieldset class="branch" id="photographer" hidden disabled>
-            <div class="field">
-              <label class="lbl" for="ph-equipment">What equipment do you use?</label>
-              <textarea id="ph-equipment" maxlength="1000" aria-describedby="ph-equipment-err" placeholder="Camera body, lenses, flash, etc."></textarea>
-              <p class="error" id="ph-equipment-err"></p>
-            </div>
-
-            <div class="field">
-              <label class="lbl" for="ph-experience">Have you covered similar fast-paced events or conferences before? <em>If yes, mention them.</em></label>
-              <textarea id="ph-experience" maxlength="1500" aria-describedby="ph-experience-err"></textarea>
-              <p class="error" id="ph-experience-err"></p>
-            </div>
-
-            <div class="field">
-              <span class="lbl" id="ph-files-lbl">Please upload some of your works</span>
-              <label class="drop" id="drop" aria-describedby="ph-files-err">
-                <input id="ph-files" type="file" accept="image/*,.heic,.heif" multiple aria-labelledby="ph-files-lbl">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0-4.5 4.5M12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
-                <b>Tap to choose photos</b>
-                <span>or drag them here · up to 6 images</span>
-              </label>
-              <div class="thumbs" id="thumbs"></div>
-              <p class="error" id="ph-files-err"></p>
-            </div>
-
-            <div class="field">
-              <label class="lbl" for="ph-link">Portfolio link <em>(optional: Instagram, Behance, Drive…)</em></label>
-              <input id="ph-link" type="url" inputmode="url" maxlength="300" placeholder="https://" aria-describedby="ph-link-err">
-              <p class="error" id="ph-link-err"></p>
-            </div>
           </fieldset>
 
           <button class="btn block" type="submit" id="submit">Submit application</button>
@@ -695,17 +606,14 @@
     /* ============ CONFIG ============ */
     // Paste the /exec URL of the VOLUNTEER Apps Script deployment here (see Code.gs).
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz1KvF4wkyxVzPf0G6FvaQPCAUot-Xx_gqHq_hU1Hu7hgsnsbe4ZIZTFhu6VeGzw_Ziwg/exec";
-    const TIMEOUT_MS = 120000;   // uploads can take a while on slow connections
-    const MAX_FILES = 6;
-    const MAX_FILE_MB = 20;      // per original file, before compression
-    const MAX_DIM = 2400;        // photos are resized so the longest side is at most this
+    const TIMEOUT_MS = 30000;
 
     /* ============ ELEMENTS ============ */
     const $ = (id) => document.getElementById(id);
     const form = $("apply");
     const notice = $("notice");
     const submitButton = $("submit");
-    const branches = { organizer: $("organizer"), photographer: $("photographer") };
+    const organizerBranch = $("organizer");
 
     function showNotice(message) {
       notice.textContent = message || "";
@@ -744,8 +652,6 @@
     const picked = (name) => (form.querySelector('input[name="' + name + '"]:checked') || {}).value || "";
     const role = () => picked("role");
     const isOrg = () => role() === "organizer";
-    const isPh = () => role() === "photographer";
-    const needText = (id, min, msg) => text(id).length >= min ? "" : msg;
 
     /* ============ VALIDATION RULES ============ */
     // target: element that gets aria-invalid; focus: element to focus when invalid
@@ -758,7 +664,6 @@
       } },
       { target: "regno", check: () => /^\d{9}$/.test(text("regno")) ? "" : "Registration number must be exactly 9 digits." },
       { target: "phone", check: () => normalizePhone(text("phone")) ? "" : "Please enter a valid WhatsApp number, e.g. 01012345678." },
-      { target: "tedx", check: () => needText("tedx", 10, "Please tell us a little more (at least 10 characters).") },
       { target: "available-set", err: "available-err", focus: () => form.querySelector('input[name="available"]'), check() {
           const v = picked("available");
           if (!v) return "Please choose an answer.";
@@ -766,24 +671,8 @@
       } },
       { target: "role-set", err: "role-err", focus: () => form.querySelector('input[name="role"]'),
         check: () => role() ? "" : "Please choose a role." },
-
-      { when: isOrg, target: "org-knowledge", check: () => needText("org-knowledge", 10, "Please tell us a little more (at least 10 characters).") },
-      { when: isOrg, target: "org-experience", check: () => needText("org-experience", 2, "Please answer this question (write “None” if you have none).") },
-      { when: isOrg, target: "org-physical-set", err: "org-physical-err", focus: () => form.querySelector('input[name="org-physical"]'),
-        check: () => picked("org-physical") ? "" : "Please choose an answer." },
-      { when: isOrg, target: "org-flexible-set", err: "org-flexible-err", focus: () => form.querySelector('input[name="org-flexible"]'),
-        check: () => picked("org-flexible") ? "" : "Please choose an answer." },
-
-      { when: isPh, target: "ph-equipment", check: () => needText("ph-equipment", 3, "Please tell us what equipment you use.") },
-      { when: isPh, target: "ph-experience", check: () => needText("ph-experience", 2, "Please answer this question (write “None” if you have none).") },
-      { when: isPh, target: "drop", err: "ph-files-err", focus: () => $("ph-files"),
-        check: () => photos.length ? "" : "Please upload at least one photo of your work." },
-      { when: isPh, target: "ph-link", check() {
-          const v = text("ph-link");
-          if (!v) return "";
-          try { const u = new URL(/^https?:\/\//i.test(v) ? v : "https://" + v); return u.hostname.includes(".") ? "" : "Please enter a valid link."; }
-          catch (e) { return "Please enter a valid link."; }
-      } }
+      { when: isOrg, target: "org-experience-set", err: "org-experience-err", focus: () => form.querySelector('input[name="org-experience"]'),
+        check: () => picked("org-experience") ? "" : "Please choose an answer." }
     ];
     rules.forEach((r) => { r.err = r.err || r.target + "-err"; });
 
@@ -801,7 +690,7 @@
     // Live re-validation on text inputs
     rules.forEach((rule) => {
       const el = $(rule.target);
-      if (!/^(INPUT|TEXTAREA)$/.test(el.tagName)) return;
+      if (el.tagName !== "INPUT") return;
       el.addEventListener("blur", () => { if (el.value.trim()) validate(rule); });
       el.addEventListener("input", () => { if (el.getAttribute("aria-invalid") === "true") validate(rule); });
     });
@@ -826,97 +715,11 @@
 
     /* ============ ROLE SWITCH ============ */
     function updateRole() {
-      const r = role();
-      Object.entries(branches).forEach(([key, el]) => {
-        const on = key === r;
-        el.hidden = !on;
-        el.disabled = !on;
-      });
+      const on = isOrg();
+      organizerBranch.hidden = !on;
+      organizerBranch.disabled = !on;
     }
     form.querySelectorAll('input[name="role"]').forEach((r) => r.addEventListener("change", updateRole));
-
-    /* ============ PHOTO UPLOADS ============ */
-    let photos = []; // { file, url }
-    const fileInput = $("ph-files");
-    const drop = $("drop");
-
-    function addFiles(list) {
-      const errors = [];
-      for (const f of list) {
-        const isImage = (f.type && f.type.startsWith("image/")) || /\.(heic|heif)$/i.test(f.name);
-        if (!isImage) { errors.push(f.name + " is not an image."); continue; }
-        if (f.size > MAX_FILE_MB * 1024 * 1024) { errors.push(f.name + " is larger than " + MAX_FILE_MB + " MB."); continue; }
-        if (photos.length >= MAX_FILES) { errors.push("You can upload up to " + MAX_FILES + " photos."); break; }
-        photos.push({ file: f, url: URL.createObjectURL(f) });
-      }
-      renderPhotos();
-      $("ph-files-err").textContent = errors.join(" ");
-      drop.setAttribute("aria-invalid", errors.length ? "true" : "false");
-    }
-
-    function renderPhotos() {
-      const box = $("thumbs");
-      box.innerHTML = "";
-      photos.forEach((p, i) => {
-        const cell = document.createElement("div");
-        cell.className = "thumb";
-        const img = document.createElement("img");
-        img.alt = p.file.name;
-        img.src = p.url;
-        img.onerror = () => { const s = document.createElement("span"); s.className = "fname"; s.textContent = p.file.name; img.replaceWith(s); };
-        const del = document.createElement("button");
-        del.type = "button";
-        del.textContent = "×";
-        del.setAttribute("aria-label", "Remove " + p.file.name);
-        del.addEventListener("click", () => {
-          URL.revokeObjectURL(p.url);
-          photos.splice(i, 1);
-          renderPhotos();
-        });
-        cell.append(img, del);
-        box.appendChild(cell);
-      });
-      drop.querySelector("b").textContent = photos.length ? "Add more photos" : "Tap to choose photos";
-      drop.querySelector("span").textContent = photos.length + " of " + MAX_FILES + " selected · drag or tap to add";
-    }
-
-    fileInput.addEventListener("change", () => { addFiles(fileInput.files); fileInput.value = ""; });
-    ["dragenter", "dragover"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add("over"); }));
-    ["dragleave", "drop"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove("over"); }));
-    drop.addEventListener("drop", (e) => { if (!fileInput.disabled) addFiles(e.dataTransfer.files); });
-
-    function loadImage(file) {
-      return new Promise((resolve, reject) => {
-        const img = new Image();
-        img.onload = () => resolve(img);
-        img.onerror = reject;
-        img.src = URL.createObjectURL(file);
-      });
-    }
-    function readAsBase64(file) {
-      return new Promise((resolve, reject) => {
-        const r = new FileReader();
-        r.onload = () => resolve(String(r.result).split(",")[1]);
-        r.onerror = reject;
-        r.readAsDataURL(file);
-      });
-    }
-    // Resize big photos to JPEG so uploads stay fast; falls back to the original file.
-    async function encodePhoto(file) {
-      try {
-        const img = await loadImage(file);
-        const scale = Math.min(1, MAX_DIM / Math.max(img.naturalWidth, img.naturalHeight));
-        const canvas = document.createElement("canvas");
-        canvas.width = Math.round(img.naturalWidth * scale);
-        canvas.height = Math.round(img.naturalHeight * scale);
-        canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-        URL.revokeObjectURL(img.src);
-        const data = canvas.toDataURL("image/jpeg", 0.88).split(",")[1];
-        return { name: file.name.replace(/\.[^.]+$/, "") + ".jpg", type: "image/jpeg", data };
-      } catch (e) {
-        return { name: file.name, type: file.type || "application/octet-stream", data: await readAsBase64(file) };
-      }
-    }
 
     /* ============ THANK-YOU VIEW ============ */
     function showThanks(name, roleValue, alreadyApplied) {
@@ -939,9 +742,6 @@
     $("again").addEventListener("click", () => {
       form.reset();
       rules.forEach(clearRule);
-      photos.forEach((p) => URL.revokeObjectURL(p.url));
-      photos = [];
-      renderPhotos();
       $("available-stop").hidden = true;
       $("after-availability").hidden = false;
       updateRole();
@@ -963,6 +763,7 @@
       if (firstInvalid) { firstInvalid.focus(); return; }
 
       submitButton.disabled = true;
+      submitButton.textContent = "Submitting...";
       showNotice("");
 
       const r = role();
@@ -971,35 +772,12 @@
         name: text("name"),
         registration_number: text("regno"),
         phone: normalizePhone(text("phone")),
-        tedx_knowledge: text("tedx"),
         available: picked("available"),
-        role: r
+        role: r,
+        organizing_experience: r === "organizer" ? picked("org-experience") : ""
       };
 
       try {
-        if (r === "organizer") {
-          payload.organizer = {
-            knowledge: text("org-knowledge"),
-            experience: text("org-experience"),
-            physically_ready: picked("org-physical"),
-            accepts_changes: picked("org-flexible")
-          };
-        } else {
-          submitButton.textContent = "Preparing photos...";
-          const files = [];
-          for (const p of photos) files.push(await encodePhoto(p.file));
-          let link = text("ph-link");
-          if (link && !/^https?:\/\//i.test(link)) link = "https://" + link;
-          payload.photographer = {
-            equipment: text("ph-equipment"),
-            experience: text("ph-experience"),
-            portfolio_link: link,
-            files
-          };
-        }
-
-        submitButton.textContent = r === "photographer" ? "Uploading..." : "Submitting...";
-
         const res = await fetchWithTimeout(APPS_SCRIPT_URL, {
           method: "POST",
           // text/plain keeps this a "simple" request, which Apps Script accepts from any site.
