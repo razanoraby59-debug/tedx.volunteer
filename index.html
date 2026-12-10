@@ -533,7 +533,7 @@
         el: $("name"), err: $("name-err"),
         check(v) {
           if (v.length < 3) return "Name must contain at least 3 characters.";
-          if (/\d/.test(v)) return "No numbers are allowed in the name.";
+          if (/[\d٠-٩۰-۹]/.test(v)) return "No numbers are allowed in the name.";
           return "";
         }
       },
@@ -564,11 +564,17 @@
         if (field.el.getAttribute("aria-invalid") === "true") validate(field);
       });
     });
+    // Arabic-Indic (٠-٩) and Persian (۰-۹) digits -> 0-9, so Arabic keyboards work
+    function toLatinDigits(value) {
+      return String(value || "")
+        .replace(/[٠-٩]/g, (c) => String(c.charCodeAt(0) - 0x0660))
+        .replace(/[۰-۹]/g, (c) => String(c.charCodeAt(0) - 0x06F0));
+    }
     fields.phone.el.addEventListener("input", function () {
-      this.value = this.value.replace(/[^\d+\s\-()]/g, "");
+      this.value = toLatinDigits(this.value).replace(/[^\d+\s\-()]/g, "");
     });
     fields.regno.el.addEventListener("input", function () {
-      this.value = this.value.replace(/\D/g, "").slice(0, 9);
+      this.value = toLatinDigits(this.value).replace(/\D/g, "").slice(0, 9);
     });
 
     /* ============ THANK-YOU VIEW ============ */
